@@ -1,5 +1,6 @@
 // render-room-frame: one frame of the whole escape room — wall, window,
-// chart, cabinet, wheel, gauge, crate, valve, door, water, HUD, overlays.
+// chart, cabinet shelves, great wheel, gauge, crate, valve, door,
+// clear water over it all, HUD, crisis banner, overlays, dawn.
 import { paintStoneWall } from './stone-wall-painter.js';
 import { paintMoonWindow } from './moon-window-painter.js';
 import { paintPipeRun } from './pipe-run-painter.js';
@@ -33,26 +34,30 @@ export function renderRoomFrame(ctx, S, t, now) {
   paintHighValve(ctx, S, t);
   paintHarrowgateDoor(ctx, S, t);
   paintToolCabinet(ctx, S, t);
+  paintSluiceWheel(ctx, S, t);
+  // Floor furniture in front of the wheel arch, never hidden behind it.
   paintFloorGrate(ctx, S, t);
   paintFloorSafe(ctx, S, t);
-  paintSluiceWheel(ctx, S, t);
   paintFloatingCrate(ctx, S, t);
   paintTideGauge(ctx, S, t);
   paintPipeRun(ctx, S, t);
   paintWater(ctx, S, t);
   paintLantern(ctx, S, t);
-  // Vignette: unease at the edges, the room lit at its heart.
-  const v = ctx.createRadialGradient(640, 340, 380, 640, 340, 860);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(2,10,16,0.52)');
-  ctx.fillStyle = v; ctx.fillRect(0, 56, 1280, 570);
+  // Gentle vignette: unease at the edges, the room lit at its heart.
+  const v = ctx.createRadialGradient(640, 350, 420, 640, 350, 880);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(2,12,18,0.34)');
+  ctx.fillStyle = v; ctx.fillRect(0, 84, 1280, 542);
   paintControlsHint(ctx, S);
   paintHoverTooltip(ctx, S, t);
   paintOverlays(ctx, S, t);
   paintWinDawn(ctx, S, t);
   ctx.restore();
-  paintEnumerationStrip(ctx, S, t);
+  // HUD ground, then panels, then the enumeration strip at the foot.
+  ctx.fillStyle = '#0a202c';
+  ctx.fillRect(0, 626, 1280, 72);
   paintInventoryStrip(ctx, S, t);
   paintMessageLine(ctx, S, t, now);
   paintYourCallPanel(ctx, S, t);
+  paintEnumerationStrip(ctx, S, t);
   paintBannerHud(ctx, S, t);
 }

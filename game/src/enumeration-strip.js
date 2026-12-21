@@ -1,11 +1,13 @@
-// enumeration-strip: the composition numbers of the title, on screen —
-// 3 locks x 4 heights = 12 states, 18 hotspots, 5 tools, 9 stall hints.
+// enumeration-strip: the composition numbers of the title, big on
+// screen — 3 locks x 4 heights = 12 states, 26 hotspots, 36 chained
+// steps, 8 tools, 3 combines, 6 logbook pages, 9 hints, CALM/TIMED,
+// grades S/A/B/C. Every number is a system the player can touch.
 import { PAL } from './palette-materials.js';
-import { ENUMERATION } from './config-room.js';
+import { ENUMERATION, ROOM } from './config-room.js';
 import { label } from './canvas-helpers.js';
 export function paintEnumerationStrip(ctx, S, t) {
-  ctx.fillStyle = 'rgba(6,16,22,0.92)';
-  ctx.fillRect(0, 626, 1280, 94);
-  ctx.fillStyle = PAL.brass; ctx.fillRect(0, 626, 1280, 2.2);
-  label(ctx, ENUMERATION, 640, 714, 13.5, 'rgba(230,211,163,0.92)');
+  ctx.fillStyle = '#07161f';
+  ctx.fillRect(0, ROOM.enumY, 1280, 720 - ROOM.enumY);
+  ctx.fillStyle = PAL.brass; ctx.fillRect(0, ROOM.enumY, 1280, 2.2);
+  label(ctx, ENUMERATION, 640, ROOM.enumY + 12, 14.5, 'rgba(247,220,154,0.97)');
 }

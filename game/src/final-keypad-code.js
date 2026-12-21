@@ -1,5 +1,6 @@
 // final-keypad-code: the Harrowgate door asks the only question the room
-// has been teaching — at what heights did its three locks open? 1-1-4.
+// has been teaching — at what heights did its three locks open? 1-1-4,
+// written on keeper page 6 for whoever read the logbook to the end.
 import { LOCK_HEIGHTS } from './config-room.js';
 export const DOOR_CODE = LOCK_HEIGHTS.join('');
 export function pressKeypad(S, digit) {

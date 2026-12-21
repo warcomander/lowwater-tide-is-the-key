@@ -1,21 +1,27 @@
-// main: boot LOWWATER — one tide-gauge room, 3 locks, 4 tide heights,
-// 18 hotspots, 5 tools, 9 stall hints. The tide is the key.
+// main: boot LOWWATER v2 — one tide-gauge room, 3 locks x 4 heights =
+// 12 states, 26 hotspots, 36 chained steps, 8 tools, 3 combines,
+// 6 logbook pages, CALM/TIMED, dawn grades S/A/B/C. Tide is the key.
 import { createRoomState } from './state-tide-room.js';
 import { renderRoomFrame } from './render-room-frame.js';
 import { stepAnimation } from './animation-clock.js';
 import { bindPointer } from './input-pointer.js';
 import { bindKeyboard } from './input-keyboard.js';
 import { applyShotState, shotFromUrl } from './shot-mode-states.js';
+import { loadBestTime } from './best-time-store.js';
 const canvas = document.getElementById('room');
 const ctx = canvas.getContext('2d');
 let S = createRoomState();
+S.bestTime = loadBestTime(S.mode);
 const shot = shotFromUrl();
 if (shot) applyShotState(S, shot);
 const startedAt = performance.now() / 1000;
 const clock = { now: () => performance.now() / 1000 - startedAt };
 S.lastProgressAt = 0;
 function restart() {
+  const mode = S.mode;
   S = createRoomState();
+  S.mode = mode;
+  S.bestTime = loadBestTime(S.mode);
   S.lastProgressAt = clock.now();
   bindAll();
 }
@@ -37,7 +43,8 @@ function frame(nowMs) {
   const dt = Math.min(0.05, (nowMs - last) / 1000);
   last = nowMs;
   stepAnimation(S, dt);
-  renderRoomFrame(ctx, S, nowMs / 1000, clock.now());
+  // Shot mode freezes the painter clock so screenshots are deterministic.
+  renderRoomFrame(ctx, S, S.shotMode ? 2.3 : nowMs / 1000, S.shotMode ? 2.3 : clock.now());
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
