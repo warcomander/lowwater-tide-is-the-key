@@ -1,6 +1,6 @@
 // input-pointer: mouse play — hover names hotspots, clicks act at once,
 // overlay wheels and keypad buttons answer with sound and weight.
-import { hotspotAt } from './hotspot-registry.js';
+import { hotspotAt, GEO } from './hotspot-registry.js';
 import { actOnHotspot, finishDial, finishDoor } from './hotspot-actions.js';
 import { dialWheelRect, keypadButtonRect, DIAL_UI } from './overlays-painter.js';
 import { cycleDial, dialMatches, dialNearMiss } from './dial-combination.js';
@@ -55,7 +55,8 @@ export function bindPointer(canvas, S, clock) {
       S.overlay = null; return;
     }
     // Stall-hint button (only armed once the room has stalled).
-    if (p.x >= 446 && p.x <= 656 && p.y >= 596 && p.y <= 626) {
+    const hb = GEO.hintBtn;
+    if (p.x >= hb.x && p.x <= hb.x + hb.w && p.y >= hb.y && p.y <= hb.y + hb.h) {
       const hint = offerStallHint(S, now);
       if (hint) SFX.pickup(); else { S.message = 'No hint yet — the room only helps once it has truly stalled.'; SFX.click(); }
       return;

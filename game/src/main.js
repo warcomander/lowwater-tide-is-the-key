@@ -1,5 +1,6 @@
-// main: boot LOWWATER — one tide-gauge room, 3 locks, 4 tide heights,
-// 18 hotspots, 5 tools, 9 stall hints. The tide is the key.
+// main: boot LOWWATER — one tide-gauge room where the water itself
+// is the key: flood and drain the same room, and every lock opens at
+// the height it remembers.
 import { createRoomState } from './state-tide-room.js';
 import { renderRoomFrame } from './render-room-frame.js';
 import { stepAnimation } from './animation-clock.js';
@@ -10,7 +11,7 @@ const canvas = document.getElementById('room');
 const ctx = canvas.getContext('2d');
 let S = createRoomState();
 const shot = shotFromUrl();
-if (shot) applyShotState(S, shot);
+if (shot) { applyShotState(S, shot); S.shotMode = true; }
 const startedAt = performance.now() / 1000;
 const clock = { now: () => performance.now() / 1000 - startedAt };
 S.lastProgressAt = 0;
@@ -37,9 +38,11 @@ function frame(nowMs) {
   const dt = Math.min(0.05, (nowMs - last) / 1000);
   last = nowMs;
   stepAnimation(S, dt);
-  renderRoomFrame(ctx, S, nowMs / 1000, clock.now());
+  // Shot mode freezes the painter clock so screenshots are deterministic.
+  renderRoomFrame(ctx, S, S.shotMode ? 2.3 : nowMs / 1000, S.shotMode ? 2.3 : clock.now());
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 // Exposed for the maker's own play-tests and screenshot checks.
-window.__lowwater = { state: () => S, restart };
+window.__lowwater = { state: () => S, restart,
+  render: () => renderRoomFrame(ctx, S, 2.3, 2.3) };

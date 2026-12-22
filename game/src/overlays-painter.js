@@ -11,7 +11,7 @@ export function keypadButtonRect(d) {
   const col = (d - 1) % 3, row = ((d - 1) / 3) | 0;
   return { x: KEYPAD_UI.x + 62 + col * 76, y: KEYPAD_UI.y + 168 + row * 66, w: 62, h: 54 };
 }
-function dimRoom(ctx) { ctx.fillStyle = 'rgba(4,12,18,0.55)'; ctx.fillRect(0, 56, 1280, 570); }
+function dimRoom(ctx) { ctx.fillStyle = 'rgba(16,10,5,0.55)'; ctx.fillRect(0, 72, 1280, 554); }
 export function paintOverlays(ctx, S, t) {
   if (!S.overlay) return;
   dimRoom(ctx);
@@ -28,13 +28,13 @@ export function paintOverlays(ctx, S, t) {
     label(ctx, 'click anywhere to close', 640, 556, 15, PAL.moon);
   } else if (S.overlay === 'dial') {
     const u = DIAL_UI;
-    panel(ctx, u.x, u.y, u.w, u.h, 'rgba(14,32,42,0.98)', 'rgba(242,205,126,0.8)', 14);
+    panel(ctx, u.x, u.y, u.w, u.h, 'rgba(34,22,12,0.98)', 'rgba(247,220,154,0.8)', 14);
     label(ctx, 'LOCK II · FLOOR SAFE DIAL', 640, u.y + 38, 23, PAL.brassHi);
     label(ctx, 'three wheels, dry at Mark I — the chart remembers', 640, u.y + 70, 15.5, 'rgba(207,238,232,0.9)', 'center', 400);
     const roman = ['', 'I', 'II', 'III', 'IV'];
     for (let i = 0; i < 3; i++) {
       const r = dialWheelRect(i);
-      panel(ctx, r.x, r.y, r.w, r.h, 'rgba(28,62,72,0.98)', 'rgba(242,205,126,0.7)', 12);
+      panel(ctx, r.x, r.y, r.w, r.h, 'rgba(84,56,28,0.98)', 'rgba(247,220,154,0.7)', 12);
       label(ctx, '▲', r.x + r.w / 2, r.y + 18, 17, PAL.amber);
       label(ctx, roman[S.dial[i]], r.x + r.w / 2, r.y + 54, 36, PAL.moon);
       label(ctx, String(S.dial[i]), r.x + r.w / 2, r.y + 84, 15, 'rgba(207,238,232,0.8)');
@@ -45,14 +45,14 @@ export function paintOverlays(ctx, S, t) {
     label(ctx, 'click a wheel to turn it · Esc steps back', 640, u.y + u.h + 28, 14.5, PAL.moon);
   } else if (S.overlay === 'keypad') {
     const u = KEYPAD_UI;
-    panel(ctx, u.x, u.y, u.w, u.h, 'rgba(14,32,42,0.98)', 'rgba(242,205,126,0.8)', 14);
+    panel(ctx, u.x, u.y, u.w, u.h, 'rgba(34,22,12,0.98)', 'rgba(247,220,154,0.8)', 14);
     label(ctx, 'HARROWGATE KEYPAD', 640, u.y + 40, 23, PAL.brassHi);
     label(ctx, 'the heights the locks remember', 640, u.y + 72, 15.5, 'rgba(207,238,232,0.9)', 'center', 400);
     for (let i = 0; i < 3; i++) lampDot(ctx, 592 + i * 48, u.y + 112, 11, S.keypadEntry.length > i);
     label(ctx, S.keypadEntry.split('').join(' — ') || '· — · — ·', 640, u.y + 146, 26, PAL.brassHi);
     for (let d = 1; d <= 9; d++) {
       const r = keypadButtonRect(d);
-      panel(ctx, r.x, r.y, r.w, r.h, 'rgba(28,62,72,0.98)', 'rgba(242,205,126,0.55)', 10);
+      panel(ctx, r.x, r.y, r.w, r.h, 'rgba(84,56,28,0.98)', 'rgba(247,220,154,0.55)', 10);
       label(ctx, String(d), r.x + r.w / 2, r.y + r.h / 2 + 1, 25, PAL.moon);
     }
     label(ctx, 'three digits · Esc steps back', 640, u.y + u.h + 28, 14.5, PAL.moon);

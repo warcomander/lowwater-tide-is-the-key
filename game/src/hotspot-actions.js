@@ -19,7 +19,7 @@ export function actOnHotspot(S, id, now) {
       if (S.mark !== 1) { SFX.refuse(); return say(S, now, 'The grate is under the tide. Drain to Mark I to reach it.'); }
       if (!S.have.brassKey) {
         S.grateOpen = true; S.have.brassKey = true; SFX.pickup();
-        return say(S, now, 'Under the grate: a BRASS KEY, still warm from the dry stone. Inventory +1.', true);
+        return say(S, now, 'Under the grate: a BRASS KEY, still warm from the dry stone.', true);
       }
       SFX.click(); return say(S, now, 'An empty grate. The tide has washed it clean a thousand times.');
     }
@@ -47,11 +47,13 @@ export function actOnHotspot(S, id, now) {
       return say(S, now, wheelReady(S) ? 'The wheel waits on your call — FLOOD or DRAIN, bottom right.' : nearMiss('wheelNoCrank'));
     }
     case 'flood-call': {
+      if (S.escaped) { SFX.click(); return say(S, now, 'Dawn. The call is spent — the tide keeps the room.'); }
       const r = tryFlood(S);
       if (r.ok) { SFX.ratchet(); SFX.water(); return say(S, now, r.why, true); }
       SFX.refuse(); return say(S, now, r.why);
     }
     case 'drain-call': {
+      if (S.escaped) { SFX.click(); return say(S, now, 'Dawn. The call is spent — the tide keeps the room.'); }
       const r = tryDrain(S);
       if (r.ok) { SFX.ratchet(); SFX.water(); return say(S, now, r.why, true); }
       SFX.refuse(); return say(S, now, r.why);
@@ -82,7 +84,7 @@ export function actOnHotspot(S, id, now) {
     }
     case 'tide-gauge': {
       SFX.click();
-      return say(S, now, `The gauge reads Mark ${['', 'I', 'II', 'III', 'IV'][S.mark]}. Four heights, twelve room states, three locks.`);
+      return say(S, now, `The gauge reads Mark ${['', 'I', 'II', 'III', 'IV'][S.mark]}. Every lock remembers its height.`);
     }
     case 'high-valve': {
       if (S.locks[2]) { SFX.click(); return say(S, now, 'The valve cage holds the float high. Lock III stays open.'); }

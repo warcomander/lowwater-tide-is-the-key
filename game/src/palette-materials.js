@@ -1,13 +1,14 @@
-// palette-materials: slate-teal stone, old brass, translucent tide water,
-// moonlight and lantern amber — the unease is carried by rising water.
+// palette-materials: vintage harbour warmth — brown timber and aged
+// brass lit by amber lantern light against deep teal stone and clear
+// teal tide water. Warm room, cold water: the flood reads at a glance.
 export const PAL = {
-  ink: '#0a1a22', deep: '#0d2733', wallTop: '#274b57', wallMid: '#1b3a47', wallLow: '#122b36',
-  stone: '#33565f', stoneDark: '#1e3d47', mortar: '#0e232d',
-  brass: '#c9973f', brassHi: '#f2cd7e', brassLow: '#7d5a22', iron: '#2b3942', ironHi: '#546874',
-  water: 'rgba(38,150,158,0.55)', waterDeep: 'rgba(10,74,92,0.78)', foam: '#cfeee8',
-  moon: '#e8f0e2', lantern: '#ffb85c', parchment: '#e6d3a3', parchmentDark: '#b99c62',
-  red: '#e4573d', green: '#63d68a', amber: '#ffc857', paperInk: '#3a2c17',
-  wood: '#6b4a2c', woodHi: '#96683d', woodLow: '#46301c',
+  ink: '#1a120a', deep: '#14262b', wallTop: '#5d5a40', wallMid: '#42503f', wallLow: '#26352f',
+  stone: '#6a6a4e', stoneDark: '#3d4a3a', mortar: '#241a10',
+  brass: '#e0aa4e', brassHi: '#f9e2a4', brassLow: '#8a5f22', iron: '#3d3a33', ironHi: '#7a7264',
+  water: 'rgba(34,182,170,0.40)', waterDeep: 'rgba(8,98,112,0.64)', foam: '#e6f8ee',
+  moon: '#f2ecd8', lantern: '#ffb85c', parchment: '#f0dcab', parchmentDark: '#b98f52',
+  red: '#e4573d', green: '#6fe39a', amber: '#ffc857', paperInk: '#3a2a14',
+  wood: '#8a5a30', woodHi: '#c48c4c', woodLow: '#54361a',
 };
 export function brassGradient(ctx, x, y, r) {
   const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
@@ -16,6 +17,6 @@ export function brassGradient(ctx, x, y, r) {
 }
 export function ironGradient(ctx, x, y, w, h) {
   const g = ctx.createLinearGradient(x, y, x + w, y + h);
-  g.addColorStop(0, '#41535f'); g.addColorStop(0.5, PAL.iron); g.addColorStop(1, '#18242c');
+  g.addColorStop(0, '#5d5648'); g.addColorStop(0.5, PAL.iron); g.addColorStop(1, '#211c14');
   return g;
 }
