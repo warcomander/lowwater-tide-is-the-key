@@ -1,5 +1,8 @@
 // shot-mode-states: deterministic ?shot=1..4 states for the four real
-// screenshots — cover crisis, dry dial, Mark IV flood, dawn escape.
+// screenshots — four different systems, not one room at four waterlines:
+// Mark III crate step-up cover, tide-chart close-up (the clue that names
+// every mark's job), floor-safe dial close-up, dawn escape. The close-ups
+// are the game's own overlays, exactly as a player opens them.
 import { TIDE_Y } from './config-room.js';
 import { deriveObjective } from './objective-tracker.js';
 export function applyShotState(S, shot) {
@@ -8,26 +11,28 @@ export function applyShotState(S, shot) {
     S.have.brassKey = true; S.have.oilCan = true; S.have.crank = true; S.have.logbook = true;
     S.oiled = true; S.crankFitted = true; S.wheelAngle = 0.55;
   };
-  if (shot === 1) {           // Cover: Mark II crisis, crate afloat, dial drowned.
+  if (shot === 1) {           // Cover: Mark III — crate is a step up to the float.
     equip();
-    S.mark = 2; S.waterY = S.waterTargetY = TIDE_Y[2];
-    S.message = 'Mark II: the crate floats, the safe dial drowns. Flood or drain — your call.';
-    S.moves = 6;
-  } else if (shot === 2) {    // Mark I dry: dial readable, chart + logbook story.
+    S.mark = 3; S.waterY = S.waterTargetY = TIDE_Y[3];
+    S.message = 'Mark III: the crate rides high — step up and take the glass float.';
+    S.moves = 8;
+  } else if (shot === 2) {    // Logbook close-up: recorded heights assemble the code.
+    equip();
+    S.have.glassFloat = true;
+    S.locks[1] = true; S.safeOpen = true; S.pinFitted = true;
+    S.logbookHeights = [1, 1, null];
+    S.mark = 4; S.waterY = S.waterTargetY = TIDE_Y[4];
+    S.overlay = 'logbook';
+    S.message = 'The logbook remembers: Lock I at Mark I, Lock II at Mark I. One height left.';
+    S.moves = 14;
+  } else if (shot === 3) {    // Dial close-up: Lock II wheels set II · IV · I, dry.
     equip();
     S.have.glassFloat = true;
     S.mark = 1; S.waterY = S.waterTargetY = TIDE_Y[1];
     S.dial = [2, 4, 1];
-    S.message = 'Drained to Mark I: the dial is dry, the chart’s red row reads II · IV · I.';
+    S.overlay = 'dial';
+    S.message = 'Drained to Mark I: the dial is dry. Three wheels — II · IV · I.';
     S.moves = 11;
-  } else if (shot === 3) {    // Mark IV flood: float in the valve cage.
-    equip();
-    S.have.glassFloat = false; S.floatPlaced = true; S.nicheOpen = true;
-    S.locks[1] = true; S.safeOpen = true; S.pinFitted = true; S.logbookHeights[1] = 1;
-    S.locks[2] = true; S.logbookHeights[2] = 4;
-    S.mark = 4; S.waterY = S.waterTargetY = TIDE_Y[4];
-    S.message = 'Mark IV: the float presses the high valve. Lock III open — drain and face the door.';
-    S.moves = 17;
   } else if (shot === 4) {    // Dawn: door open, keypad 1-1-4, three green lamps.
     equip();
     S.locks = [true, true, true]; S.safeOpen = true; S.pinFitted = true;

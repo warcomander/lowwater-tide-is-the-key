@@ -11,7 +11,7 @@ export function keypadButtonRect(d) {
   const col = (d - 1) % 3, row = ((d - 1) / 3) | 0;
   return { x: KEYPAD_UI.x + 62 + col * 76, y: KEYPAD_UI.y + 168 + row * 66, w: 62, h: 54 };
 }
-function dimRoom(ctx) { ctx.fillStyle = 'rgba(16,10,5,0.55)'; ctx.fillRect(0, 72, 1280, 554); }
+function dimRoom(ctx) { ctx.fillStyle = 'rgba(16,10,5,0.38)'; ctx.fillRect(0, 72, 1280, 554); }
 export function paintOverlays(ctx, S, t) {
   if (!S.overlay) return;
   dimRoom(ctx);
@@ -22,9 +22,9 @@ export function paintOverlays(ctx, S, t) {
     panel(ctx, 400, 140, 480, 380, PAL.parchment, PAL.parchmentDark, 10);
     ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(636, 140, 4, 380);
     logbookLines(S).forEach((line, i) => {
-      label(ctx, line, 640, 196 + i * 40, i === 0 ? 21 : 19, PAL.paperInk, 'center', i === 0 ? 700 : 400);
+      label(ctx, line, 640, 192 + i * 36, i === 0 ? 21 : 19, PAL.paperInk, 'center', i === 0 ? 700 : 400);
     });
-    label(ctx, 'recorded heights: ' + recordedCode(S), 640, 478, 20, '#7a3b26');
+    label(ctx, 'recorded heights: ' + recordedCode(S), 640, 486, 22, '#7a3b26');
     label(ctx, 'click anywhere to close', 640, 556, 15, PAL.moon);
   } else if (S.overlay === 'dial') {
     const u = DIAL_UI;
