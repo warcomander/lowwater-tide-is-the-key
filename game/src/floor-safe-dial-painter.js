@@ -1,9 +1,9 @@
 // floor-safe-dial-painter: Lock II — the floor safe whose three-wheel
 // dial is readable only dry at Mark I, holding the counterweight pin.
-// No LOCK lettering here (door bars only); dry state pills only.
+// No LOCK lettering here (door bars only); v3 has no floating pill.
 import { PAL, brassGradient, ironGradient } from './palette-materials.js';
 import { GEO } from './hotspot-registry.js';
-import { label, rivet, shadowEllipse, aboveWater, statePill } from './canvas-helpers.js';
+import { label, rivet, shadowEllipse, aboveWater } from './canvas-helpers.js';
 import { drawToolIcon } from './inventory-strip-painter.js';
 export function paintFloorSafe(ctx, S, t) {
   const { x, y, w, h } = GEO.safe;
@@ -28,10 +28,6 @@ export function paintFloorSafe(ctx, S, t) {
       label(ctx, 'SAFE', x + 36, y + h / 2, 14.5, 'rgba(247,220,154,0.9)');
       label(ctx, 'DIAL', x + w - 34, y + h / 2, 13.5, 'rgba(247,220,154,0.9)');
     }
-  }
-  if (aboveWater(S, y - 16)) {
-    statePill(ctx, S.locks[1] ? 'SAFE OPEN ✓' : 'FLOOR SAFE', x + w / 2, y - 17, 12.5,
-      S.locks[1] ? PAL.green : PAL.amber, 'rgba(10,24,32,0.9)');
   }
 }
 export function paintSafeDial(ctx, S, t, cx, cy, r) {

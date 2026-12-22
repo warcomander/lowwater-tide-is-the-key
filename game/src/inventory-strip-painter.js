@@ -1,8 +1,8 @@
-// inventory-strip-painter: the 8-tool inventory — found tools lit with
-// drawn icons and state tags (HELD/FITTED/USED/IN CAGE), missing ones
-// as named silhouettes. Click two tools to combine (3 pairings).
+// inventory-strip-painter: the 8-tool inventory — held tools lit,
+// used/fitted tools dimmed in their slot, missing ones as '?'
+// silhouettes. Click two tools to combine (3 pairings).
 import { PAL } from './palette-materials.js';
-import { TOOLS, toolCount, toolStateTag } from './inventory-tools.js';
+import { TOOLS, toolCount } from './inventory-tools.js';
 import { combinedBadge } from './tool-combines.js';
 import { label, panel } from './canvas-helpers.js';
 import { drawBrassKey } from './floor-grate-painter.js';
@@ -57,7 +57,7 @@ export function drawToolIcon(ctx, id, cx, cy, t, scale = 1) {
   ctx.restore();
 }
 export function paintInventoryStrip(ctx, S, t) {
-  label(ctx, `INVENTORY ${toolCount(S)}/8 · click 2 tools to combine`, SLOT.x + 2, 636, 12, 'rgba(247,220,154,0.92)', 'left');
+  label(ctx, `INVENTORY ${toolCount(S)}/8`, SLOT.x + 2, 636, 12.5, 'rgba(247,220,154,0.92)', 'left');
   TOOLS.forEach((tool, i) => {
     const r = slotRect(i);
     const found = S.found[tool.id];
@@ -65,12 +65,16 @@ export function paintInventoryStrip(ctx, S, t) {
     panel(ctx, r.x, r.y, r.w, r.h,
       found ? (held ? 'rgba(34,78,90,0.97)' : 'rgba(22,52,62,0.95)') : 'rgba(10,24,32,0.9)',
       S.selectedTool === tool.id ? PAL.amber : 'rgba(247,220,154,0.5)', 9);
-    if (found) drawToolIcon(ctx, tool.id, r.x + r.w / 2, r.y + 21, t, 0.92);
-    else label(ctx, '?', r.x + r.w / 2, r.y + 19, 22, 'rgba(207,238,232,0.42)');
-    label(ctx, tool.short, r.x + r.w / 2, r.y + r.h - 8, 10.5, found ? PAL.moon : 'rgba(207,238,232,0.45)');
-    const tag = toolStateTag(S, tool.id);
-    const badge = combinedBadge(S, tool.id);
-    if (badge && (!tag || tag === 'HELD')) label(ctx, badge, r.x + r.w - 3, r.y + 10, 8.5, PAL.green, 'right');
-    if (tag && tag !== 'HELD') label(ctx, tag, r.x + 3, r.y + 10, 7, 'rgba(255,200,87,0.92)', 'left');
+    if (found) {
+      ctx.save(); ctx.globalAlpha = held ? 1 : 0.5;
+      drawToolIcon(ctx, tool.id, r.x + r.w / 2, r.y + 21, t, 0.92);
+      ctx.restore();
+    } else label(ctx, '?', r.x + r.w / 2, r.y + 19, 22, 'rgba(207,238,232,0.42)');
+    label(ctx, tool.short, r.x + r.w / 2, r.y + r.h - 8, 11, found ? PAL.moon : 'rgba(207,238,232,0.45)');
+    // Combined tools carry one green dot — no tiny tag lettering (v3).
+    if (combinedBadge(S, tool.id)) {
+      ctx.fillStyle = PAL.green;
+      ctx.beginPath(); ctx.arc(r.x + r.w - 9, r.y + 9, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
   });
 }

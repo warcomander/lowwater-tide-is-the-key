@@ -3,7 +3,7 @@
 // cage glows green once the float is home; no LOCK lettering here.
 import { PAL, brassGradient } from './palette-materials.js';
 import { GEO } from './hotspot-registry.js';
-import { label, lampDot, aboveWater, statePill } from './canvas-helpers.js';
+import { lampDot, aboveWater } from './canvas-helpers.js';
 import { drawGlassFloatBall } from './glass-float-painter.js';
 export function paintHighValve(ctx, S, t) {
   const { x, y, w, h } = GEO.valve;
@@ -40,13 +40,14 @@ export function paintHighValve(ctx, S, t) {
     ctx.strokeStyle = 'rgba(212,222,226,0.9)'; ctx.lineWidth = 3; ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(cx, cageY + cageH / 2 - 28 + bob); ctx.lineTo(cx, cageY - 4); ctx.stroke();
     ctx.setLineDash([]);
-  } else if (aboveWater(S, cageY + cageH / 2)) {
-    label(ctx, 'CHAINED', cx, cageY + cageH / 2 - 13, 12.5, 'rgba(255,200,87,0.95)');
-    label(ctx, 'FLOAT ↑', cx, cageY + cageH / 2 + 13, 12.5, 'rgba(255,200,87,0.95)');
+  } else {
+    // Empty cage: a dashed float silhouette says what belongs here.
+    ctx.strokeStyle = 'rgba(255,200,87,0.55)'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.arc(cx, cageY + cageH / 2, 27, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(212,222,226,0.7)'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(cx, cageY + cageH / 2 - 27); ctx.lineTo(cx, cageY - 4); ctx.stroke();
+    ctx.setLineDash([]);
   }
-  if (aboveWater(S, y + h + 18)) {
-    lampDot(ctx, cx - 34, y + h + 17, 7, S.locks[2]);
-    statePill(ctx, S.locks[2] ? 'VALVE ✓' : 'VALVE', cx + 8, y + h + 18, 12.5,
-      S.locks[2] ? PAL.green : PAL.amber, 'rgba(10,24,32,0.9)');
-  }
+  if (aboveWater(S, y + h + 16)) lampDot(ctx, cx, y + h + 15, 7.5, S.locks[2]);
 }

@@ -1,10 +1,10 @@
 // tool-cabinet-painter: Lock I — the padlocked tool cabinet. Open, its
 // four shelves show the tools (or labelled empty hooks) and keeper
-// props; the padlock hangs OPEN on its hasp with a green state pill.
+// props; the padlock hangs OPEN on its hasp, shackle swung wide.
 // The LOCK I lettering lives only on the door bars — never doubled.
 import { PAL, brassGradient } from './palette-materials.js';
 import { GEO } from './hotspot-registry.js';
-import { label, rivet, shadowEllipse, statePill, aboveWater } from './canvas-helpers.js';
+import { label, rivet, shadowEllipse, aboveWater, lampDot } from './canvas-helpers.js';
 import { makeRng, speckle } from './seeded-random.js';
 import { paintShelfItems } from './shelf-items-painter.js';
 export function paintToolCabinet(ctx, S, t) {
@@ -53,7 +53,7 @@ export function paintPadlock(ctx, S, t) {
   // Shackle: closed through the hasp, or swung wide open.
   ctx.strokeStyle = '#d4dee2'; ctx.lineWidth = 7.5; ctx.lineCap = 'round';
   ctx.beginPath();
-  if (S.locks[0]) ctx.arc(cx + 17, cy - 18, 16, Math.PI * 0.85, Math.PI * 2.3);
+  if (S.locks[0]) ctx.arc(cx + 20, cy - 12, 15, Math.PI * 0.9, Math.PI * 2.55);
   else ctx.arc(cx, cy - 16, 16, Math.PI, 0);
   ctx.stroke();
   ctx.fillStyle = brassGradient(ctx, cx, cy, 32);
@@ -66,8 +66,6 @@ export function paintPadlock(ctx, S, t) {
     const glint = 0.5 + 0.5 * Math.sin(t * 3);
     ctx.fillStyle = `rgba(255,240,190,${0.35 + glint * 0.55})`;
     ctx.beginPath(); ctx.arc(cx - 14, cy - 8, 4.8, 0, Math.PI * 2); ctx.fill();
-    if (aboveWater(S, cy + 46)) statePill(ctx, 'PADLOCKED', cx, cy + 46, 12, PAL.amber, 'rgba(20,14,4,0.88)');
-  } else {
-    if (aboveWater(S, cy + 46)) statePill(ctx, 'OPEN ✓', cx, cy + 46, 13, PAL.green, 'rgba(8,34,20,0.9)');
   }
+  lampDot(ctx, cx + 16, cy + 16, 5.5, S.locks[0]);
 }

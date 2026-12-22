@@ -9,5 +9,5 @@ export function paintEnumerationStrip(ctx, S, t) {
   ctx.fillStyle = '#07161f';
   ctx.fillRect(0, ROOM.enumY, 1280, 720 - ROOM.enumY);
   ctx.fillStyle = PAL.brass; ctx.fillRect(0, ROOM.enumY, 1280, 2.2);
-  label(ctx, ENUMERATION, 640, ROOM.enumY + 12, 14.5, 'rgba(247,220,154,0.97)');
+  label(ctx, ENUMERATION, 640, ROOM.enumY + 12, 15.5, 'rgba(247,220,154,0.97)');
 }

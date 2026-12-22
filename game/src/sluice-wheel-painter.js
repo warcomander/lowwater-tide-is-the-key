@@ -1,9 +1,9 @@
 // sluice-wheel-painter: the dominant brass wheel (412px across, a third
 // of the frame) — rusted, then oiled with the rag, cranked, pinned.
-// Its state pill rides above the rim, never drowned under the tide.
+// v3: no floating label — the wheel's state is read off the wheel.
 import { PAL, brassGradient } from './palette-materials.js';
 import { GEO } from './hotspot-registry.js';
-import { label, rivet, shadowEllipse, statePill, aboveWater } from './canvas-helpers.js';
+import { rivet, shadowEllipse } from './canvas-helpers.js';
 import { makeRng, speckle } from './seeded-random.js';
 export function paintSluiceWheel(ctx, S, t) {
   const { cx, cy, r } = GEO.wheel;
@@ -53,25 +53,10 @@ export function paintSluiceWheel(ctx, S, t) {
   if (S.pinFitted) {
     ctx.fillStyle = PAL.green;
     ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
-    if (aboveWater(S, cy + 33)) label(ctx, 'PIN', cx, cy + 33, 12, PAL.green);
-  } else if (S.locks[1] && !S.combined.crankPin) {
-    if (aboveWater(S, cy)) label(ctx, 'PIN?', cx, cy, 15, PAL.amber);
   }
-  // State pill anchored right of the rim, clear of lantern, pipe and gauge.
-  const pill = (text, fg, bg) => {
-    ctx.font = '700 14px Georgia, serif';
-    const w = ctx.measureText(text).width + 22;
-    statePill(ctx, text, 786 - w / 2, cy - r + 6, 14, fg, bg);
-  };
+  // v3 clean cover: no floating state pill — rust speckle, crank and
+  // the green pin hub show the wheel's state; the objective names it.
   if (!S.oiled) {
-    speckle(ctx, makeRng(7), cx - r, cy - r, r * 2, r * 2, 100, ['#b86834', '#8a4a22'], 3.2);
-    pill('RUSTED — OIL + RAG', PAL.amber, 'rgba(26,16,4,0.9)');
-  } else if (!S.crankFitted) {
-    pill(S.combined.crankPin ? 'REFIT PINNED CRANK' : 'OILED — FIT THE CRANK',
-      PAL.amber, 'rgba(26,16,4,0.9)');
-  } else if (S.pinFitted) {
-    pill('MARK IV OPEN ▲▼', PAL.green, 'rgba(8,34,20,0.9)');
-  } else {
-    pill('WHEEL READY ▲▼', '#a8e8dc', 'rgba(6,30,36,0.9)');
+    speckle(ctx, makeRng(7), cx - r, cy - r, r * 2, r * 2, 130, ['#b86834', '#8a4a22'], 3.4);
   }
 }

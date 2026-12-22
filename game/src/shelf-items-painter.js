@@ -1,7 +1,7 @@
 // shelf-items-painter: the cabinet shelves stay alive — each of the 4
 // shelf tools drawn big while it waits, keeper props (jars, wrench,
 // rope, bottles) beside it, and a labelled empty hook once taken.
-// Labels obey the ghost rule: nothing is lettered under the tide.
+// Labels obey the ghost rule; v3 labels only tools still waiting.
 import { PAL } from './palette-materials.js';
 import { label, aboveWater } from './canvas-helpers.js';
 import { drawToolIcon } from './inventory-strip-painter.js';
@@ -20,8 +20,8 @@ function props(ctx, row, cy) {
     }
   } else if (row === 1) {
     ctx.strokeStyle = '#c8d4d8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(182, cy + 12); ctx.lineTo(204, cy - 12); ctx.stroke();
-    ctx.beginPath(); ctx.arc(207, cy - 15, 7, Math.PI * 0.7, Math.PI * 2.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(166, cy + 12); ctx.lineTo(188, cy - 12); ctx.stroke();
+    ctx.beginPath(); ctx.arc(191, cy - 15, 7, Math.PI * 0.7, Math.PI * 2.1); ctx.stroke();
   } else if (row === 2) {
     ctx.strokeStyle = '#c9b088'; ctx.lineWidth = 4.4;
     for (let i = 0; i < 3; i++) {
@@ -55,9 +55,6 @@ export function paintShelfItems(ctx, S, t) {
       // Empty hook where the tool hung.
       ctx.strokeStyle = 'rgba(200,212,216,0.8)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.arc(104, cy + 2, 9, Math.PI * 0.15, Math.PI * 1.35); ctx.stroke();
-      if (aboveWater(S, cy + 18)) {
-        label(ctx, `${shelf.name} ✓`, 104, cy + 19, 11, 'rgba(160,230,190,0.85)');
-      }
     }
   });
 }

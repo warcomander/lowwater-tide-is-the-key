@@ -19,7 +19,7 @@ export function keypadButtonRect(d) {
   const col = (d - 1) % 3, row = ((d - 1) / 3) | 0;
   return { x: KEYPAD_UI.x + 62 + col * 76, y: KEYPAD_UI.y + 168 + row * 66, w: 62, h: 54 };
 }
-function dimRoom(ctx) { ctx.fillStyle = 'rgba(4,14,20,0.52)'; ctx.fillRect(0, 84, 1280, 542); }
+function dimRoom(ctx) { ctx.fillStyle = 'rgba(4,14,20,0.52)'; ctx.fillRect(0, 72, 1280, 554); }
 export function paintOverlays(ctx, S, t) {
   if (!S.overlay) return;
   dimRoom(ctx);

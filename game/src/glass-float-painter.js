@@ -3,7 +3,7 @@
 // for the valve. Labels obey the ghost rule under the tide.
 import { PAL } from './palette-materials.js';
 import { GEO } from './hotspot-registry.js';
-import { label, aboveWater, statePill } from './canvas-helpers.js';
+import { label, aboveWater } from './canvas-helpers.js';
 export function drawGlassFloatBall(ctx, cx, cy, r, t) {
   const g = ctx.createRadialGradient(cx - r * 0.38, cy - r * 0.42, r * 0.12, cx, cy, r);
   g.addColorStop(0, '#d8f7e4'); g.addColorStop(0.35, '#5cc794'); g.addColorStop(0.8, '#1c8a66'); g.addColorStop(1, '#0c5442');
@@ -37,8 +37,5 @@ export function paintGlassFloatNiche(ctx, S, t) {
   if (!S.have.glassFloat && !S.floatPlaced && !S.found.glassFloat) {
     drawGlassFloatBall(ctx, x + w / 2, y + h - 46, 38, t);
     if (aboveWater(S, y + h + 20)) label(ctx, 'GLASS FLOAT', x + w / 2, y + h + 21, 14.5, PAL.amber);
-    if (S.mark < 3) statePill(ctx, 'REACH AT MARK III', x + w / 2, y + h + 44, 12, PAL.amber, 'rgba(26,16,4,0.88)');
-  } else if (aboveWater(S, y + h - 34)) {
-    label(ctx, 'NICHE EMPTY', x + w / 2, y + h - 34, 13, 'rgba(226,246,239,0.65)');
   }
 }

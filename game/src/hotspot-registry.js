@@ -1,7 +1,7 @@
 // hotspot-registry: exactly 26 clickable places in one room — every
 // lock, clue, dial, keypad, shelf tool, combine partner and HUD call
 // answers here, in priority order. The wheel (r=206, 412px across) is
-// the dominant subject; door, keypad and chart are enlarged for v2.
+// the dominant subject; door, keypad and chart stay enlarged in v3.
 export const GEO = {
   cabinet: { x: 34, y: 296, w: 196, h: 274 },
   padlock: { x: 202, y: 312, w: 54, h: 76 },
@@ -10,20 +10,20 @@ export const GEO = {
   shelfOil: { x: 58, y: 434, w: 140, h: 58 },
   shelfCrank: { x: 58, y: 494, w: 140, h: 58 },
   window: { x: 36, y: 92, w: 132, h: 176 },
-  chart: { x: 180, y: 108, w: 202, h: 164 },
+  chart: { x: 174, y: 104, w: 194, h: 170 },
   lantern: { x: 428, y: 88, w: 48, h: 96 },
   wheel: { cx: 572, cy: 360, r: 206 },
   gauge: { x: 792, y: 104, w: 54, h: 434 },
   niche: { x: 858, y: 120, w: 112, h: 114 },
   valve: { x: 978, y: 96, w: 80, h: 176 },
   door: { x: 1066, y: 92, w: 202, h: 534 },
-  keypad: { x: 1172, y: 298, w: 84, h: 158 },
+  keypad: { x: 1162, y: 294, w: 94, h: 164 },
   safe: { x: 452, y: 530, w: 196, h: 90 },
   dial: { x: 518, y: 538, w: 76, h: 76 },
   pinSlot: { x: 470, y: 542, w: 64, h: 64 },
   grate: { x: 252, y: 542, w: 158, h: 66 },
   crate: { x: 846, w: 142, h: 96 },
-  modeBtn: { x: 420, y: 7, w: 128, h: 34 },
+  modeBtn: { x: 1096, y: 48, w: 104, h: 22 },
   hintBtn: { x: 16, y: 592, w: 236, h: 28 },
   floodBtn: { x: 912, y: 644, w: 172, h: 50 },
   drainBtn: { x: 1092, y: 644, w: 172, h: 50 },

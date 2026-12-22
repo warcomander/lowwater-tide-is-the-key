@@ -1,4 +1,6 @@
-# LOWWATER — the tide is the key
+# LOWWATER — the tide is the key: flood and drain one room, 3 locks
+remember their heights. 36 chained steps, 8 tools, 3 combines,
+graded dawn escape
 
 [![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/warcomander/lowwater-tide-is-the-key/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
@@ -9,9 +11,9 @@ lock opens at a different waterline, so you flood and drain the same room
 to float, sink and reveal what it hides. **FLOOD OR DRAIN — every lock
 remembers its height.**
 
-**3 locks × 4 tide heights = 12 room states · 26 hotspots · 36 chained
-steps · 8 tools · 3 combines · 6 logbook pages · 9 stall hints ·
-CALM/TIMED modes · dawn grades S/A/B/C · 1 door.** The final keypad asks
+**3 locks × 4 tide heights = 12 room states · 36 chained steps ·
+8 tools · 3 combines · graded dawn escape** — plus 26 hotspots,
+6 keeper logbook pages, 9 stall hints and CALM/TIMED modes inside. The final keypad asks
 the heights the locks remember — written in the keeper's logbook as you
 open each one.
 

@@ -34,19 +34,18 @@ export function paintHarrowgateDoor(ctx, S, t) {
     for (let i = 0; i < 3; i++) {
       ctx.beginPath(); ctx.moveTo(x + 28, y + 80 + i * 13); ctx.lineTo(x + 76, y + 80 + i * 13); ctx.stroke();
     }
-    label(ctx, '1 DOOR', x + 140, y + 92, 15, 'rgba(247,220,154,0.9)');
     // Three locking bars — the only LOCK lettering in the room.
     for (let i = 0; i < 3; i++) {
       const by = y + 168 + i * 104;
       ctx.fillStyle = S.locks[i] ? '#2e6c4e' : '#42565f';
-      ctx.fillRect(x + 10, by, 92, 30);
-      ctx.strokeStyle = '#0e2833'; ctx.lineWidth = 2.4; ctx.strokeRect(x + 10, by, 92, 30);
+      ctx.fillRect(x + 10, by, 84, 30);
+      ctx.strokeStyle = '#0e2833'; ctx.lineWidth = 2.4; ctx.strokeRect(x + 10, by, 84, 30);
       lampDot(ctx, x + 28, by + 15, 9.5, S.locks[i]);
       // No ghost lettering: a submerged bar shows lamp and colour only.
       if (aboveWater(S, by + 15)) {
-        label(ctx, ['LOCK I', 'LOCK II', 'LOCK III'][i], x + 64, by + 10, 13.5,
+        label(ctx, ['LOCK I', 'LOCK II', 'LOCK III'][i], x + 60, by + 10, 13.5,
           S.locks[i] ? '#d8f7e4' : 'rgba(255,233,201,0.95)');
-        label(ctx, S.locks[i] ? 'OPEN ✓' : 'SHUT', x + 64, by + 23, 10.5,
+        label(ctx, S.locks[i] ? 'OPEN ✓' : 'SHUT', x + 60, by + 23, 10.5,
           S.locks[i] ? PAL.green : 'rgba(255,200,120,0.85)');
       }
     }

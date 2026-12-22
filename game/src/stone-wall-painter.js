@@ -4,13 +4,13 @@ import { PAL } from './palette-materials.js';
 import { makeRng, speckle } from './seeded-random.js';
 import { TIDE_Y } from './config-room.js';
 export function paintStoneWall(ctx, S, t) {
-  const g = ctx.createLinearGradient(0, 84, 0, 626);
+  const g = ctx.createLinearGradient(0, 72, 0, 626);
   g.addColorStop(0, PAL.wallTop); g.addColorStop(0.55, PAL.wallMid); g.addColorStop(1, PAL.wallLow);
-  ctx.fillStyle = g; ctx.fillRect(0, 84, 1280, 542);
+  ctx.fillStyle = g; ctx.fillRect(0, 72, 1280, 554);
   const rng = makeRng(1207);
   const rowH = 45;
   for (let row = 0; row < 12; row++) {
-    const y = 84 + row * rowH;
+    const y = 72 + row * rowH;
     const offset = row % 2 ? -70 : 0;
     for (let x = offset; x < 1280; x += 140) {
       const tone = 0.9 + rng() * 0.32;
@@ -24,9 +24,9 @@ export function paintStoneWall(ctx, S, t) {
   }
   ctx.strokeStyle = PAL.mortar; ctx.lineWidth = 3;
   for (let row = 0; row <= 12; row++) {
-    ctx.beginPath(); ctx.moveTo(0, 84 + row * rowH); ctx.lineTo(1280, 84 + row * rowH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 72 + row * rowH); ctx.lineTo(1280, 72 + row * rowH); ctx.stroke();
   }
-  speckle(ctx, rng, 0, 84, 1280, 542, 800, ['#b8d8ce', '#14303c', '#7fa89c'], 1.8);
+  speckle(ctx, rng, 0, 72, 1280, 554, 800, ['#b8d8ce', '#14303c', '#7fa89c'], 1.8);
   // Salt tide-lines: the wall remembers every height the water has reached.
   for (let mark = 1; mark <= 4; mark++) {
     const y = TIDE_Y[mark];

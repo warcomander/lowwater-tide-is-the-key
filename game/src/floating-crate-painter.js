@@ -3,7 +3,7 @@
 // Mark II, and its stencil tells its true state at every waterline.
 import { PAL } from './palette-materials.js';
 import { GEO, crateTopY } from './hotspot-registry.js';
-import { label, shadowEllipse, statePill } from './canvas-helpers.js';
+import { label, shadowEllipse, glowRing } from './canvas-helpers.js';
 import { makeRng, speckle } from './seeded-random.js';
 import { drawToolIcon } from './inventory-strip-painter.js';
 export function crateStateLabel(S) {
@@ -45,7 +45,7 @@ export function paintFloatingCrate(ctx, S, t) {
   ctx.restore();
   // The chain hook waiting on the crate's side, once it floats.
   if (!S.found.chainHook && S.mark >= 2) {
-    drawToolIcon(ctx, 'chainHook', x + 119, y + 28, t, 1.25);
-    statePill(ctx, 'CHAIN HOOK', x + w / 2, y - 18, 12.5, PAL.amber, 'rgba(26,16,4,0.9)');
+    glowRing(ctx, x + 96, y + 4, 46, 48, t);
+    drawToolIcon(ctx, 'chainHook', x + 119, y + 28, t, 1.45);
   }
 }

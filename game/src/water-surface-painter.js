@@ -14,13 +14,13 @@ export function paintWater(ctx, S, t) {
   }
   ctx.lineTo(1280, 626); ctx.lineTo(0, 626); ctx.closePath();
   const g = ctx.createLinearGradient(0, y, 0, 626);
-  g.addColorStop(0, 'rgba(84,204,200,0.34)');
-  g.addColorStop(0.35, 'rgba(36,140,156,0.46)');
-  g.addColorStop(1, 'rgba(14,84,108,0.64)');
+  g.addColorStop(0, 'rgba(96,216,210,0.26)');
+  g.addColorStop(0.35, 'rgba(40,152,168,0.38)');
+  g.addColorStop(1, 'rgba(16,92,118,0.54)');
   ctx.fillStyle = g; ctx.fill();
   ctx.clip();
   // Moonlight shafts piercing the water — strongest at the flood marks.
-  const shaftAlpha = S.mark >= 4 ? 0.34 : S.mark === 3 ? 0.24 : 0.13;
+  const shaftAlpha = S.mark >= 4 ? 0.44 : S.mark === 3 ? 0.3 : 0.16;
   for (let i = 0; i < 5; i++) {
     const sx = 90 + i * 150 + Math.sin(t * 0.7 + i * 1.7) * 14;
     const shaft = ctx.createLinearGradient(sx, y, sx + 190, 626);

@@ -1,4 +1,4 @@
-// main: boot LOWWATER v2 — one tide-gauge room, 3 locks x 4 heights =
+// main: boot LOWWATER v3 — one tide-gauge room, 3 locks x 4 heights =
 // 12 states, 26 hotspots, 36 chained steps, 8 tools, 3 combines,
 // 6 logbook pages, CALM/TIMED, dawn grades S/A/B/C. Tide is the key.
 import { createRoomState } from './state-tide-room.js';

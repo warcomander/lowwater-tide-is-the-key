@@ -46,7 +46,7 @@ export function renderRoomFrame(ctx, S, t, now) {
   // Gentle vignette: unease at the edges, the room lit at its heart.
   const v = ctx.createRadialGradient(640, 350, 420, 640, 350, 880);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(2,12,18,0.34)');
-  ctx.fillStyle = v; ctx.fillRect(0, 84, 1280, 542);
+  ctx.fillStyle = v; ctx.fillRect(0, 72, 1280, 554);
   paintControlsHint(ctx, S);
   paintHoverTooltip(ctx, S, t);
   paintOverlays(ctx, S, t);
